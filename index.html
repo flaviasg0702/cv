@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flávia Guimarães · Fisioterapeuta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, warm — a senior clinician introducing herself, not selling.
+   IDEA: light passing through the body — the photobiomodulation beam that runs down the page.
+   PICTURE: her real photo as a parallax hero; a body map with glowing treatment points.
+   COLOUR and TYPE: sage (her coat) dominant, deep forest ink, Milta red-light accent; Young Serif + Figtree.
+   LAYOUT: phone-first single column, full-bleed bands, sticky light-thread on the left edge. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ee,#0f1a15);--ink:light-dark(#16231d,#e9efe9);--soft:light-dark(#4b5c53,#a9bbb0);
+--sage:light-dark(#8fa898,#5f7d6c);--sage2:light-dark(#dfe7e0,#1a2a22);--deep:#1d3328;--red:#e8433a;--glow:#ff6a4d;
+--card:light-dark(#ffffff,#15241d);--line:light-dark(#d7dfd8,#24372d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,6vw,44px);margin-bottom:18px}
+h3{font-size:21px}
+p{margin:0 0 12px}
+.band{padding:clamp(48px,8vw,96px) max(6vw,20px);position:relative}
+.wrap{max-width:1000px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft);max-width:60ch}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--sage);margin-bottom:10px}
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--deep);color:#fff}
+.hero img{position:absolute;inset:-8% 0 0 0;width:100%;height:116%;object-fit:cover;object-position:55% 0%;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,26,21,0) 35%,rgba(15,26,21,.55) 62%,rgba(15,26,21,.95) 100%)}
+.hero .txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 max(6vw,22px) calc(40px + env(safe-area-inset-bottom))}
+.hero h1{font-size:clamp(44px,11vw,84px)}
+.hero .role{font-size:18px;margin-top:12px;opacity:.92;max-width:34ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:14px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25)}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);z-index:1;pointer-events:none;background:radial-gradient(circle,var(--glow) 0,rgba(232,67,58,.35) 35%,transparent 70%);mix-blend-mode:screen}
+.cue{position:absolute;right:max(6vw,22px);bottom:44px;z-index:2;width:26px;height:42px;border:2px solid rgba(255,255,255,.6);border-radius:14px}
+.cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
+@keyframes cue{to{transform:translateY(12px);opacity:0}}
+/* light thread */
+.thread{position:fixed;left:0;top:0;width:4px;height:100vh;z-index:50;background:var(--line)}
+.thread i{display:block;width:100%;height:0;background:linear-gradient(var(--sage),var(--red));box-shadow:0 0 12px var(--glow)}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 14px}
+.num b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:clamp(30px,8vw,46px);line-height:1;color:var(--sage)}
+.num span{font-size:14px;color:var(--soft)}
+/* method */
+.method{background:var(--sage2)}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:18px;padding:16px;opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.steps li.in{opacity:1;transform:none}
+.dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-family:"Young Serif",serif;font-size:20px}
+.steps h3{font-size:19px;margin:4px 0 4px}
+.steps p{margin:0;color:var(--soft);font-size:15px}
+/* body map */
+.map{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+.fig{position:relative;aspect-ratio:560/1128;max-width:320px;width:100%;margin:0 auto;border-radius:24px;overflow:hidden;touch-action:pan-y;cursor:ns-resize;box-shadow:0 20px 50px -20px rgba(16,32,26,.45);user-select:none}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fig .mus{clip-path:inset(0 0 calc(100% - var(--r)) 0)}
+.scan{position:absolute;left:0;right:0;top:var(--r);height:3px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--glow),#fff,var(--glow),transparent);box-shadow:0 0 18px 4px rgba(255,106,77,.7);pointer-events:none}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:var(--red);padding:0;cursor:pointer;box-shadow:0 0 0 0 rgba(232,67,58,.6);animation:pulse 2.4s infinite}
+.pin.on{background:#fff;border-color:var(--red)}
+.pin:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(232,67,58,0)}100%{box-shadow:0 0 0 0 rgba(232,67,58,0)}}
+.hint{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+.areas{display:grid;gap:10px}
+.area{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;transition:.3s}
+.area.on{border-color:var(--red);box-shadow:0 0 0 3px rgba(232,67,58,.15)}
+.area h3{font-size:18px;margin-bottom:4px}
+.area p{margin:0;font-size:15px;color:var(--soft)}
+/* milta */
+.milta{background:var(--deep);color:#eef3ef;overflow:hidden}
+.milta .tag{color:#ffb4a3}
+.milta .lead{color:#c3d2c8}
+.beam{position:absolute;right:-20%;top:-10%;width:80%;height:130%;background:conic-gradient(from 200deg at 70% 20%,transparent,rgba(232,67,58,.35),rgba(143,168,152,.25),transparent 40%);filter:blur(30px);pointer-events:none;will-change:transform}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0;position:relative}
+.mod{border-radius:16px;padding:16px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.mod b{display:block;font-size:16px;margin-bottom:4px}
+.mod span{font-size:13px;color:#b7c8bd}
+.spec{height:14px;border-radius:7px;background:linear-gradient(90deg,#7b2cff,#3d5bff,#18a7ff,#1fd18a,#ffd23d,#ff8a2a,#e8433a,#7a0f0f);margin:8px 0 6px;position:relative}
+.speclab{display:flex;justify-content:space-between;font-size:13px;color:#b7c8bd}
+.progs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative}
+.progs span{font-size:14px;padding:6px 12px;border-radius:99px;background:rgba(232,67,58,.16);border:1px solid rgba(232,67,58,.45)}
+/* timeline */
+.tl{list-style:none;padding:0;margin:26px 0 0;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--sage),var(--red))}
+.tl li{position:relative;padding:0 0 26px 40px}
+.tl li::before{content:"";position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--sage)}
+.tl .yr{font-weight:700;color:var(--sage);font-size:15px;white-space:nowrap}
+.tl h3{font-size:20px;margin:2px 0 4px}
+.tl p{margin:0;color:var(--soft);font-size:15px}
+.tl .hrs{display:block;margin-top:10px;height:10px;border-radius:5px;background:var(--sage2);overflow:hidden}
+.tl .hrs i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--red));transition:width 1.4s ease}
+/* value */
+.vals{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
+.val{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.val svg{width:40px;height:40px}
+.val h3{font-size:18px;margin-bottom:2px}
+.val p{margin:0;color:var(--soft);font-size:15px}
+/* contact */
+.contact{background:var(--sage);color:#10201a;text-align:center}
+.contact img{width:168px;height:168px;border-radius:50%;object-fit:cover;object-position:50% 50%;border:4px solid #f6f4ee;margin-bottom:16px}
+.contact h2{margin-bottom:6px}
+.btns{display:grid;gap:10px;max-width:420px;margin:22px auto 0}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:12px 18px;border-radius:16px;background:#10201a;color:#f1f5f1;text-decoration:none;font-weight:600}
+.btn small{font-weight:400;opacity:.8}
+.micro{margin-top:28px;border-radius:22px;padding:22px 20px;background:linear-gradient(135deg,var(--deep),#2c4a3b);color:#eef3ef;position:relative;overflow:hidden}
+.micro::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,77,.35),transparent 70%)}
+.micro .tag{color:#ffb4a3}
+.micro h3{font-size:24px;margin-bottom:10px}
+.micro p{color:#cfdcd3;font-size:15px}
+.micro ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.micro li{font-size:14px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.micro small{display:block;margin-top:14px;font-size:13px;color:#a9bbb0}
+.foot{font-size:13px;text-align:center;padding:22px;color:var(--soft)}
+@media(min-width:760px){
+ .map{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero img{object-position:55% 10%}
+}
+@media(max-width:420px){.mods{grid-template-columns:minmax(0,1fr)}.nums{gap:8px}.num{padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.steps li{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="thread" aria-hidden="true"><i id="bar"></i></div>
+
+<header class="hero">
+  <img id="heroImg" src="capa.jpg" alt="Flávia Guimarães, fisioterapeuta">
+  <div class="orb" data-s="0.35" style="width:180px;height:180px;left:-40px;top:22%"></div>
+  <div class="orb" data-s="0.6" style="width:90px;height:90px;right:12%;top:12%"></div>
+  <div class="txt">
+    <h1>Flávia Guimarães</h1>
+    <p class="role">Fisioterapeuta · Dor crónica, raciocínio clínico e fisioterapia integrativa</p>
+    <div class="chips"><span class="chip">20+ anos de clínica</span><span class="chip">Cédula OF n.º 16509</span><span class="chip">Fotobiomodulação Milta</span></div>
+  </div>
+  <div class="cue" aria-hidden="true"></div>
+</header>
+
+<section class="band" id="perfil">
+  <div class="wrap">
+    <span class="tag">Perfil</span>
+    <h2>Trato a causa, não só o sítio onde dói.</h2>
+    <p class="lead">Fisioterapeuta há mais de 20 anos, especialista em Raciocínio Clínico Avançado no Tratamento da Dor. Junto avaliação detalhada, técnicas de terapia manual (com abordagens osteopáticas e microfisioterapia), fotobiomodulação e movimento para devolver às pessoas a confiança no próprio corpo — do atleta amador a quem quer envelhecer ativo.</p>
+    <div class="nums">
+      <div class="num"><b data-n="20" data-p="+">0</b><span>anos de prática clínica</span></div>
+      <div class="num"><b data-n="440" data-p="h">0</b><span>pós-graduação em dor</span></div>
+      <div class="num"><b data-n="2" data-p="">0</b><span>países: Brasil e Portugal</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band method" id="metodo">
+  <div class="wrap">
+    <span class="tag">Como trabalho</span>
+    <h2>Uma consulta em cinco passos</h2>
+    <p class="lead">Um método claro, que o cliente entende e que se integra bem com médicos, treinadores e outros profissionais.</p>
+    <ol class="steps">
+      <li><span class="dot">1</span><div><h3>Observar</h3><p>Postura, respiração, padrão de movimento e captores posturais.</p></div></li>
+      <li><span class="dot">2</span><div><h3>Ouvir a história</h3><p>Anamnese completa: lesões, cirurgias, cicatrizes, sono, stress e rotina de treino.</p></div></li>
+      <li><span class="dot">3</span><div><h3>Testar as pistas</h3><p>Testes de movimento repetido, articulares, fasciais e viscerais para encontrar a origem.</p></div></li>
+      <li><span class="dot">4</span><div><h3>Acalmar o sistema</h3><p>Regulação do sistema nervoso e fotobiomodulação: um corpo em alerta não recupera.</p></div></li>
+      <li><span class="dot">5</span><div><h3>Ajustar e movimentar</h3><p>Terapia manual dirigida e exercício progressivo para manter o resultado.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="especialidades">
+  <div class="wrap">
+    <span class="tag">Especialidades</span>
+    <h2>Onde faço a diferença</h2>
+    <div class="map">
+      <div class="fig" id="fig" style="--r:35%">
+        <img src="pele.jpg" alt="Corpo humano visto de costas" draggable="false">
+        <img class="mus" src="musculo.jpg" alt="Sistema músculo-esquelético visto de costas" draggable="false">
+        <div class="scan" aria-hidden="true"></div>
+        <button class="pin" data-a="0" style="left:56.8%;top:10.5%" aria-label="ATM e cabeça"></button>
+        <button class="pin" data-a="1" style="left:49.9%;top:16.2%" aria-label="Coluna cervical"></button>
+        <button class="pin" data-a="2" style="left:72.1%;top:23.9%" aria-label="Ombro"></button>
+        <button class="pin" data-a="3" style="left:49.9%;top:36.3%" aria-label="Coluna lombar"></button>
+        <button class="pin" data-a="4" style="left:39.5%;top:48.7%" aria-label="Bacia e anca"></button>
+        <button class="pin" data-a="5" style="left:63.3%;top:76.3%" aria-label="Joelho"></button>
+        <p class="hint">Arraste a luz para ver por dentro</p>
+      </div>
+      <div class="areas" id="areas"></div>
+    </div>
+    <div class="micro">
+      <span class="tag">Abordagem sistémica</span>
+      <h3>Microfisioterapia</h3>
+      <p>Técnica manual de base embriológica que, através da micropalpação, identifica no tecido as marcas deixadas por agressões físicas, emocionais e ambientais e estimula os mecanismos de autorregulação do organismo. Atua de forma global, com especial influência sobre o sistema nervoso e a modulação da dor.</p>
+      <p>Utilizo-a como recurso complementar aos meus tratamentos, devido à sua abordagem sistémica, nomeadamente em:</p>
+      <ul><li>Fibromialgia e dor crónica generalizada</li><li>Perturbação depressiva e ansiedade</li><li>Perturbação do espetro do autismo</li><li>Doenças sistémicas</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band milta" id="milta">
+  <div class="beam" id="beam" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <span class="tag">Tecnologia</span>
+    <h2>Terapia Milta · MiltaPod</h2>
+    <p class="lead">Utilizo e domino a terapia Milta (fotobiomodulação), com formação específica e equipamento próprio, para acelerar a recuperação, controlar a dor e a inflamação e preparar os tecidos para o exercício.</p>
+    <div class="mods">
+      <div class="mod"><b>Laser infravermelho</b><span>pulsado, ação em profundidade</span></div>
+      <div class="mod"><b>Luz LED</b><span>vermelha e infravermelha</span></div>
+      <div class="mod"><b>Campo magnético</b><span>estático, potencia o efeito</span></div>
+    </div>
+    <div class="spec" aria-hidden="true"></div>
+    <div class="speclab"><span>400 nm</span><span>espectro de cores aplicado</span><span>905 nm</span></div>
+    <div class="progs">
+      <span>Analgesia</span><span>Anti-inflamatório</span><span>Cicatrização</span><span>Bio-estimulação</span><span>Bio-regulação</span><span>Cardio</span><span>Detox</span><span>Neuromodulação</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="formacao">
+  <div class="wrap">
+    <span class="tag">Formação</span>
+    <h2>Base sólida, atualização contínua</h2>
+    <ul class="tl">
+      <li><span class="yr">2023 – 2024</span><h3>Pós-Graduação em Raciocínio Clínico Avançado no Tratamento da Dor</h3><p>Faculdade FaCiencia · 440 horas. Inclui avaliação RCA 360 (Walkiria Fernandes), diagnóstico por imagem e tratamento da escoliose.</p><span class="hrs"><i data-w="100"></i></span></li>
+      <li><span class="yr">Formação contínua</span><h3>Fisioterapia Integrativa</h3><p>Dr. Afonso Salgado · avaliação holística, ligações entre vísceras, fáscia e sistema músculo-esquelético.</p></li>
+      <li><span class="yr">Formação contínua</span><h3>Microfisioterapia</h3><p>Abordagem manual sistémica, de base embriológica, com ação sobre o sistema nervoso e a autorregulação do organismo.</p></li>
+      <li><span class="yr">Formação contínua</span><h3>Terapia Milta e Fotobiomodulação</h3><p>Fotobiomodulação e mitocôndrias: parâmetros, programas e momento certo de intervenção na dor e na reabilitação.</p></li>
+      <li><span class="yr">2002</span><h3>Licenciatura em Fisioterapia</h3><p>Centro Universitário Vila Velha (Brasil). Estágios em traumatologia, ortopedia e reumatologia, reeducação postural, cardiologia e fisiologia do exercício, pneumologia e pediatria.</p></li>
+      <li><span class="yr">Registo</span><h3>Ordem dos Fisioterapeutas · cédula n.º 16509</h3><p>Habilitada para exercer fisioterapia em Portugal.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band method" id="experiencia">
+  <div class="wrap">
+    <span class="tag">Experiência</span>
+    <h2>Prática clínica atual</h2>
+    <ul class="tl">
+      <li><span class="yr">2026 – hoje</span><h3>Fisioterapeuta · Clínica DentClean, Mem Martins</h3><p>Gabinete próprio de fisioterapia integrativa: dor crónica, coluna, ATM e reabilitação, com fotobiomodulação Milta.</p></li>
+      <li><span class="yr">2025 – hoje</span><h3>Fisio and Soul, Massamá</h3><p>Massoterapia e terapia manual em clínica de fisioterapia.</p></li>
+      <li><span class="yr">2025 – hoje</span><h3>Fisioterapia ao domicílio</h3><p>Acompanhamento em casa na zona de Sintra, com foco em mobilidade e envelhecimento ativo.</p></li>
+      <li><span class="yr">2003 – 2024</span><h3>Prática clínica no Brasil</h3><p>Mais de duas décadas de atendimento em fisioterapia antes da mudança para Portugal.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="valor">
+  <div class="wrap">
+    <span class="tag">O que trago a uma equipa</span>
+    <h2>Pensado para quem se move</h2>
+    <div class="vals" id="vals"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <img src="rosto.jpg" alt="Retrato de Flávia Guimarães">
+    <h2>Vamos conversar?</h2>
+    <p>Disponível para integrar uma equipa em Lisboa e arredores.</p>
+    <div class="btns">
+      <a class="btn" href="https://wa.me/351912855818">WhatsApp <small>912 855 818</small></a>
+      <a class="btn" href="mailto:flaviasg0702@gmail.com">Email <small>flaviasg0702@gmail.com</small></a>
+      <a class="btn" href="https://www.instagram.com/flaviasg.fisio/">Instagram <small>@flaviasg.fisio</small></a>
+    </div>
+  </div>
+</section>
+<p class="foot">Flávia Silva Guimarães · Fisioterapeuta · Cédula OF n.º 16509</p>
+
+<script>
+{
+const areas=[
+ ["ATM e cabeça","Dor na mandíbula, bruxismo e cefaleias com origem cervical."],
+ ["Coluna cervical e respiração","Cervicalgias, diafragma e padrão respiratório."],
+ ["Ombro e membro superior","Dor e limitação no ombro, cotovelo, punho e mão."],
+ ["Coluna e escoliose","Lombalgias, dor torácica e escoliose com raciocínio clínico avançado."],
+ ["Fáscia, vísceras e anca","Cicatrizes, cadeias miofasciais, abordagem visceral, bacia e anca."],
+ ["Joelho, tornozelo e pé","Recuperação de lesões e regresso ao movimento."]
+];
+const box=document.getElementById('areas');
+box.innerHTML=areas.map((a,i)=>`<div class="area" data-i="${i}"><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('');
+const cards=[...box.children];
+const pins=[...document.querySelectorAll('.pin')];
+const pick=i=>{i=+i;cards.forEach((c,j)=>c.classList.toggle('on',j==i));pins.forEach((p,j)=>p.classList.toggle('on',j==i))};
+pins.forEach(p=>p.addEventListener('click',e=>{e.stopPropagation();pick(p.dataset.a);manual=true;setR(parseFloat(p.style.top)+8);cards[p.dataset.a].scrollIntoView({behavior:'smooth',block:'nearest'})}));
+cards.forEach((c,i)=>c.addEventListener('click',()=>{pick(i);manual=true;setR(parseFloat(pins[i].style.top)+8)}));
+const fig=document.getElementById('fig');let manual=false,drag=false;
+const setR=v=>fig.style.setProperty('--r',Math.max(0,Math.min(100,v))+'%');
+const fromEv=e=>{const r=fig.getBoundingClientRect();setR((e.clientY-r.top)/r.height*100)};
+fig.addEventListener('pointerdown',e=>{if(e.target.classList.contains('pin'))return;manual=drag=true;fromEv(e)});
+addEventListener('pointermove',e=>{if(drag)fromEv(e)});
+addEventListener('pointerup',()=>drag=false);
+pick(3);
+
+const ic=(d)=>`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--sage2)"/><path d="${d}" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const vals=[
+ ["M12 22l5 5 11-12","Avaliação que encontra a causa","Raciocínio clínico avançado para lesões que não melhoram só com repouso ou treino."],
+ ["M20 10v20M10 20h20","Recuperação acelerada","Fotobiomodulação Milta antes ou depois do treino, para dor, inflamação e cicatrização."],
+ ["M10 28l7-8 5 4 8-12","Prevenção e regresso ao treino","Plano progressivo de movimento, articulado com o treinador."],
+ ["M14 14a6 6 0 0 1 12 0c0 6-6 6-6 12M20 30v.5","Clientes 60+ com confiança","Experiência em envelhecimento ativo e movimento sem medo."],
+ ["M11 20h18M20 11v18","Visão integrativa","Respiração, sono, stress e sistema nervoso entram no plano de tratamento."],
+ ["M12 26c4-10 12-10 16 0","Comunicação próxima","Explica de forma simples e cria adesão ao tratamento."]
+];
+document.getElementById('vals').innerHTML=vals.map(v=>`<div class="val">${ic(v[0])}<div><h3>${v[1]}</h3><p>${v[2]}</p></div></div>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;
+ if(t.matches('.steps li'))t.classList.add('in');
+ if(t.dataset.n){const n=+t.dataset.n,p=t.dataset.p;if(reduce){t.textContent=n+p}else{let s=null;const f=ts=>{s=s||ts;const k=Math.min(1,(ts-s)/1200);t.textContent=Math.round(n*(1-(1-k)**3))+p;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}
+ if(t.dataset.w)t.style.width=t.dataset.w+'%';
+ io.unobserve(t)}),{threshold:.3});
+document.querySelectorAll('.steps li,[data-n],[data-w]').forEach((el,i)=>{if(el.matches('.steps li'))el.style.transitionDelay=(i%5)*80+'ms';io.observe(el)});
+
+const img=document.getElementById('heroImg'),orbs=[...document.querySelectorAll('.orb')],beam=document.getElementById('beam'),bar=document.getElementById('bar');
+let tick=false;
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ bar.style.height=(h>0?y/h*100:0)+'%';
+ if(!reduce){if(y<innerHeight*1.2){img.style.transform=`translateY(${y*.35}px) scale(${1+y*.0002})`;orbs.forEach(o=>o.style.transform=`translateY(${-y*o.dataset.s}px)`)}
+ const r=beam.parentElement.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)beam.style.transform=`translateY(${r.top*-.15}px) rotate(${r.top*.02}deg)`}
+ if(!manual){const r=fig.getBoundingClientRect();const k=(innerHeight*.85-r.top)/(r.height+innerHeight*.2);setR(reduce?60:k*100)}
+ tick=false};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+}
+</script>
+</body>
+</html>
